@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
+  <script>try{var t=localStorage.getItem("theme");if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <title>Map — Vietnam &amp; Angkor — KF0FHA</title>
   <meta name="description" content="Vietnam and Angkor Wat trip plan, March 2027: Map.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📻</text></svg>">
@@ -22,6 +23,7 @@
         <a href="../index.html">HOME</a>
         <a href="../travel.html" aria-current="page">TRAVEL PLANS</a>
       </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to night mode" title="Night mode">&#9790;</button>
     </div>
   </header>
 
@@ -38,7 +40,7 @@
         <a href="suggestions.html">Suggestions</a>
       </nav>
       <h1>Expedition Map</h1>
-      <p class="lede">Use the checkboxes to filter waypoints by category. The dashed red line is Route A (round trip to Hanoi). Tick Route B to see the no-backtracking version, which flies home from Siem Reap. Click any pin for details plus Google Maps and Apple Maps links. Pins are placed by hand, so use the link to get exact directions.</p>
+      <p class="lede">Use the checkboxes to filter waypoints by category. The dotted blue line is Route B, the main plan: into Hanoi, south through Phong Nha, Hue and Hoi An, and home from Siem Reap. Tick Route A to see the round-trip alternative. Click any pin for details plus Google Maps and Apple Maps links. Pins are placed by hand, so use the link to get exact directions.</p>
       <div class="legend filters" id="filters" aria-label="Filter waypoints by category">
         <label style="--c:#3b2a1a"><input type="checkbox" data-cat="stay" checked><span>Overnight stop</span></label>
         <label style="--c:#2f6b4f"><input type="checkbox" data-cat="hike" checked><span>Hike / view</span></label>
@@ -48,21 +50,22 @@
         <label style="--c:#9c3d1f"><input type="checkbox" data-cat="food" checked><span>Food / culture</span></label>
         <label style="--c:#6f8f2f"><input type="checkbox" data-cat="tea" checked><span>Tea</span></label>
         <label style="--c:#777"><input type="checkbox" data-cat="air" checked><span>Airport</span></label>
-        <label style="--c:#9c3d1f"><input type="checkbox" id="showRoute" checked><span class="route-key">Route A (round trip)</span></label>
-        <label style="--c:#1f6f9c"><input type="checkbox" id="showRouteB"><span class="route-key b">Route B (no backtrack)</span></label>
+        <label style="--c:#1f6f9c"><input type="checkbox" id="showRouteB" checked><span class="route-key b">Route B (main plan)</span></label>
+        <label style="--c:#9c3d1f"><input type="checkbox" id="showRoute"><span class="route-key">Route A (alternative)</span></label>
         <button type="button" class="fbtn" id="fAll">Show all</button>
         <button type="button" class="fbtn" id="fNone">Hide all</button>
       </div>
       <div id="map" role="region" aria-label="Trip map"></div>
-      <h2>Legs of the journey (Route A)</h2>
+      <h2>Legs of the journey (Route B, main plan)</h2>
       <ol>
+        <li>Orlando ✈ Hanoi</li>
         <li>Hanoi → Ha Giang Loop → Hanoi (bus + easy riders)</li>
         <li>Hanoi → Cat Ba / Lan Ha Bay → Hanoi airport (private van)</li>
-        <li>Hanoi ✈ Siem Reap ✈ Da Nang</li>
-        <li>Hoi An → Hai Van Pass → Hue → Phong Nha (private van)</li>
-        <li>Dong Hoi ✈ Hanoi ✈ home</li>
+        <li>Hanoi ✈ Dong Hoi → Phong Nha caves</li>
+        <li>Phong Nha → Hue → Hai Van Pass → Hoi An (private van)</li>
+        <li>Da Nang ✈ Siem Reap (Angkor) ✈ home</li>
       </ol>
-      <p><b>Route B:</b> Hanoi → Ha Giang → Cat Ba → ✈ Dong Hoi → Phong Nha → Hue → Hai Van Pass → Hoi An → ✈ Siem Reap → ✈ home. See the <a href="plan.html">Plan</a> page.</p>
+      <p><b>Route A (alternative):</b> Hanoi → Ha Giang → Cat Ba → ✈ Siem Reap ✈ Da Nang → Hoi An → Hue → Phong Nha → ✈ Hanoi ✈ home. See the <a href="plan.html">Plan</a> page.</p>
       <p class="fineprint">Prices, schedules and rules were checked in December 2026 and will change. Confirm everything with the operator before booking.</p>
     </section>
   </main>
@@ -84,10 +87,10 @@
     var C = { stay:"#3b2a1a", hike:"#2f6b4f", cave:"#5b3f8c", water:"#1f6f9c", craft:"#b08a3e", food:"#9c3d1f", tea:"#6f8f2f", air:"#777777" };
     // [name, lat, lng, category, note, optional link]
     var P = [
-      ["Hanoi Old Quarter", 21.0340, 105.8500, "stay", "Mar 12–13, 16, 26. Street food, Hoan Kiem Lake, Temple of Literature."],
+      ["Hanoi Old Quarter", 21.0340, 105.8500, "stay", "Mar 12–13 and 16. Street food, Hoan Kiem Lake, Temple of Literature."],
       ["Temple of Literature", 21.0293, 105.8355, "food", "Vietnam's first university (1070). Go early morning."],
       ["Bat Trang pottery village", 20.9760, 105.9130, "craft", "Wheel-throwing and painting classes, kilns to shop."],
-      ["Noi Bai Airport (HAN)", 21.2187, 105.8042, "air", "Arrive Mar 12. Fly to Siem Reap Mar 19. Fly home Mar 27."],
+      ["Noi Bai Airport (HAN)", 21.2187, 105.8042, "air", "Arrive Mar 12. Fly to Dong Hoi Mar 19."],
       ["Ha Giang city", 22.8233, 104.9836, "stay", "Start and end of the loop. Easy riders meet you here."],
       ["Heaven Gate, Quan Ba", 23.0650, 104.9980, "hike", "First big viewpoint and the Twin Mountains."],
       ["Lung Tam linen weaving", 23.0680, 105.0310, "craft", "Hmong hemp weaving and indigo cooperative."],
@@ -98,28 +101,28 @@
       ["Cat Ba town", 20.7230, 107.0480, "stay", "Mar 17–18. Harbor seafood, climbing shops."],
       ["Ngu Lam peak, Cat Ba NP", 20.8020, 107.0020, "hike", "Short steep jungle climb to a lookout tower."],
       ["Lan Ha Bay", 20.7650, 107.0900, "water", "Deep-water soloing, beach top-rope crags, kayaking."],
-      ["Siem Reap", 13.3610, 103.8600, "stay", "Mar 19–20. Pool villa, night market, Pub Street."],
-      ["Angkor Wat", 13.4125, 103.8670, "hike", "Sunrise Mar 20. 3-day Angkor Pass needed."],
+      ["Siem Reap", 13.3610, 103.8600, "stay", "Mar 26–27, the finale. Pool villa, night market, Pub Street."],
+      ["Angkor Wat", 13.4125, 103.8670, "hike", "Sunrise Mar 27. 1-day Angkor Pass (3-day on Route A)."],
       ["Bayon (Angkor Thom)", 13.4411, 103.8590, "hike", "The giant stone faces."],
       ["Ta Prohm", 13.4350, 103.8890, "hike", "Trees growing through the temple walls."],
-      ["Banteay Srei", 13.5990, 103.9630, "hike", "Pink sandstone carvings, about 35 km north. Mar 21 morning."],
+      ["Banteay Srei", 13.5990, 103.9630, "hike", "Pink sandstone carvings, about 35 km north. Optional, needs a second temple day."],
       ["Artisans Angkor", 13.3550, 103.8520, "craft", "Free workshop tours: stone, wood, lacquer, silk.", "https://artisansangkor.com/"],
-      ["Siem Reap Angkor Intl (SAI)", 13.3700, 104.2200, "air", "New airport about 45 km east of town (pin approximate). Fly to Da Nang Mar 21."],
-      ["Da Nang Airport (DAD)", 16.0439, 108.1993, "air", "Land Mar 21 from Siem Reap."],
-      ["Hoi An Ancient Town", 15.8770, 108.3280, "stay", "Mar 21–23. Villa, lanterns, tailors, food tour."],
+      ["Siem Reap Angkor Intl (SAI)", 13.3700, 104.2200, "air", "New airport about 45 km east of town (pin approximate). Land Mar 26, late-night flight home Mar 27."],
+      ["Da Nang Airport (DAD)", 16.0439, 108.1993, "air", "Fly to Siem Reap Mar 26."],
+      ["Hoi An Ancient Town", 15.8770, 108.3280, "stay", "Mar 23–25. Villa, lanterns, tailors, food tour."],
       ["Kim Bong carpentry village", 15.8700, 108.3360, "craft", "Wood carving across the river from the old town."],
       ["Thanh Ha pottery village", 15.8780, 108.3080, "craft", "Pottery by bike."],
       ["An Bang beach", 15.9140, 108.3400, "food", "Beach bars and seafood shacks."],
-      ["Cham Islands", 15.9550, 108.5150, "water", "Dive and snorkel day, Mar 23 (season starts about March)."],
-      ["Marble Mountains", 16.0040, 108.2630, "hike", "Cave pagodas and a summit viewpoint. Stop on Mar 24."],
+      ["Cham Islands", 15.9550, 108.5150, "water", "Dive and snorkel day, Mar 25 (season starts about March)."],
+      ["Marble Mountains", 16.0040, 108.2630, "hike", "Cave pagodas and a summit viewpoint. Stop on Mar 23."],
       ["Hai Van Pass", 16.1960, 108.1290, "hike", "Old fort at the top, big coastal views."],
-      ["Hue Imperial Citadel", 16.4690, 107.5780, "stay", "Night Mar 24. Citadel and street-food tour."],
-      ["Phong Nha (Son Trach)", 17.6010, 106.3080, "stay", "Night Mar 25. Farmstays, Oxalis office."],
+      ["Hue Imperial Citadel", 16.4690, 107.5780, "stay", "Night Mar 22. Citadel, royal tea and street-food tour."],
+      ["Phong Nha (Son Trach)", 17.6010, 106.3080, "stay", "Nights Mar 19–21. Farmstays, Oxalis office."],
       ["Paradise Cave", 17.5230, 106.2240, "cave", "1 km boardwalk through a giant dry cave."],
       ["Dark Cave", 17.5850, 106.2830, "cave", "Zipline in, mud bath, kayak out."],
       ["Tu Lan / Hang Tien area", 17.8000, 105.9800, "cave", "Oxalis wild-cave treks with river swims (pin approximate).", "https://oxalisadventure.com/tour/tu-lan-cave-encounter/"],
       ["Hang En (swap option)", 17.4700, 106.2900, "cave", "2-day trek and camp inside the world's 3rd-largest cave (pin approximate).", "https://oxalisadventure.com/tour/hang-en-cave-adventure/"],
-      ["Dong Hoi Airport (VDH)", 17.5150, 106.5900, "air", "Evening flight to Hanoi, Mar 26."],
+      ["Dong Hoi Airport (VDH)", 17.5150, 106.5900, "air", "Land Mar 19 from Hanoi."],
       ["Lotus tea workshops, Old Quarter", 21.0330, 105.8466, "tea", "Hands-on West Lake lotus tea workshops and tea ceremonies (pin approximate). See the Adventure page."],
       ["Tan Cuong tea hills (day trip)", 21.5650, 105.7700, "tea", "Vietnam's most famous green tea, about 2 hours from Hanoi. Pick and process tea with a farm family (pin approximate)."],
       ["Lung Vai ancient tea village", 22.7700, 104.9500, "tea", "Ancient Shan Tuyet tea trees about 13 km from Ha Giang city. Ask the loop guide to stop (pin approximate)."],
@@ -143,8 +146,8 @@
       maxZoom: 18,
       attribution: "&copy; <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors"
     }).addTo(map);
-    var routeLine = L.polyline(route, { color: "#9c3d1f", weight: 2.5, dashArray: "6 7", opacity: 0.9 }).addTo(map);
-    var routeLineB = L.polyline(routeB, { color: "#1f6f9c", weight: 2.5, dashArray: "2 6", opacity: 0.9 });
+    var routeLine = L.polyline(route, { color: "#9c3d1f", weight: 2.5, dashArray: "6 7", opacity: 0.9 });
+    var routeLineB = L.polyline(routeB, { color: "#1f6f9c", weight: 2.5, dashArray: "2 6", opacity: 0.9 }).addTo(map);
     var groups = {}; Object.keys(C).forEach(function (k) { groups[k] = L.layerGroup().addTo(map); });
     var bounds = [];
     P.forEach(function (p) {
@@ -179,5 +182,6 @@
     document.getElementById("fNone").onclick = function () { boxes.forEach(function (b) { b.checked = false; }); sync(); };
   })();
   </script>
+  <script src="../theme.js" defer></script>
 </body>
 </html>
