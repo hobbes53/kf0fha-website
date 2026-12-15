@@ -1,0 +1,118 @@
+/* Vietnam & Angkor section — extends ../style.css */
+main.wide { max-width: 1000px; }
+
+.subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.75rem;
+  font-family: "Special Elite", "Courier New", monospace;
+  font-size: 0.9rem;
+}
+.subnav a {
+  text-decoration: none;
+  color: var(--ink);
+  border: 1px solid rgba(107, 81, 54, 0.5);
+  background: rgba(255, 248, 230, 0.6);
+  padding: 0.3rem 0.8rem;
+  letter-spacing: 0.06em;
+}
+.subnav a:hover { background: var(--parchment-dark); }
+.subnav a[aria-current="page"] { background: var(--ink); color: var(--dial-glow); border-color: var(--ink); }
+
+.lede { font-size: 1.2rem; }
+
+.callout {
+  border-left: 4px solid var(--rust);
+  background: rgba(156, 61, 31, 0.07);
+  padding: 0.8rem 1.1rem;
+  margin: 1.25rem 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+.tile {
+  border: 1px solid rgba(107, 81, 54, 0.4);
+  background: rgba(255, 252, 240, 0.65);
+  padding: 1rem 1.1rem;
+}
+.tile h3 {
+  font-family: "IM Fell English SC", Georgia, serif;
+  font-weight: normal;
+  margin: 0 0 0.3rem;
+  font-size: 1.25rem;
+}
+.tile p { margin: 0.3rem 0; font-size: 1rem; }
+.tag {
+  display: inline-block;
+  font-family: "Special Elite", "Courier New", monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--rust);
+  border: 1px solid var(--rust);
+  padding: 0 0.4rem;
+  margin-right: 0.3rem;
+}
+
+table.log {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+table.log th, table.log td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.55rem 0.6rem;
+  border-bottom: 1px dashed rgba(107, 81, 54, 0.45);
+}
+table.log th {
+  font-family: "Special Elite", "Courier New", monospace;
+  font-weight: normal;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  border-bottom: 2px solid var(--ink-soft);
+}
+table.log td:first-child {
+  white-space: nowrap;
+  font-family: "Special Elite", "Courier New", monospace;
+  font-size: 0.9rem;
+  color: var(--rust);
+}
+.table-wrap { overflow-x: auto; }
+
+ul.links { padding-left: 1.2rem; }
+ul.links li { margin: 0.35rem 0; }
+
+#map {
+  height: 620px;
+  border: 2px solid var(--ink-soft);
+  box-shadow: 0 2px 14px rgba(80, 50, 20, 0.25);
+  margin: 1rem 0;
+}
+#map .leaflet-tile-pane { filter: sepia(0.55) saturate(0.85) contrast(0.95); }
+.legend { display: flex; flex-wrap: wrap; gap: 0.8rem; font-size: 0.95rem; }
+.legend span::before {
+  content: "";
+  display: inline-block;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  margin-right: 0.35rem;
+  background: var(--c);
+  border: 1px solid #3b2a1a;
+  vertical-align: -1px;
+}
+.leaflet-popup-content { font-family: Georgia, serif; font-size: 0.95rem; }
+.leaflet-popup-content b { font-size: 1.02rem; }
+
+.fineprint { font-size: 0.9rem; color: var(--ink-soft); font-style: italic; }
+
+@media (max-width: 560px) {
+  #map { height: 480px; }
+  table.log td:first-child { white-space: normal; }
+}
