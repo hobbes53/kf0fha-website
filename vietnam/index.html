@@ -49,6 +49,7 @@
         <label style="--c:#b08a3e"><input type="checkbox" data-cat="craft" checked><span>Craft / artisan</span></label>
         <label style="--c:#9c3d1f"><input type="checkbox" data-cat="food" checked><span>Food / culture</span></label>
         <label style="--c:#6f8f2f"><input type="checkbox" data-cat="tea" checked><span>Tea</span></label>
+        <label style="--c:#1aa3a3"><input type="checkbox" data-cat="surf" checked><span>Surf</span></label>
         <label style="--c:#777"><input type="checkbox" data-cat="air" checked><span>Airport</span></label>
         <label style="--c:#1f6f9c"><input type="checkbox" id="showRouteB" checked><span class="route-key b">Route B (main plan)</span></label>
         <label style="--c:#9c3d1f"><input type="checkbox" id="showRoute"><span class="route-key">Route A (alternative)</span></label>
@@ -84,7 +85,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
   <script>
   (function () {
-    var C = { stay:"#3b2a1a", hike:"#2f6b4f", cave:"#5b3f8c", water:"#1f6f9c", craft:"#b08a3e", food:"#9c3d1f", tea:"#6f8f2f", air:"#777777" };
+    var C = { stay:"#3b2a1a", hike:"#2f6b4f", cave:"#5b3f8c", water:"#1f6f9c", craft:"#b08a3e", food:"#9c3d1f", tea:"#6f8f2f", surf:"#1aa3a3", air:"#777777" };
     // [name, lat, lng, category, note, optional link]
     var P = [
       ["Hanoi Old Quarter", 21.0340, 105.8500, "stay", "Mar 12–13 and 16. Street food, Hoan Kiem Lake, Temple of Literature."],
@@ -127,7 +128,10 @@
       ["Tan Cuong tea hills (day trip)", 21.5650, 105.7700, "tea", "Vietnam's most famous green tea, about 2 hours from Hanoi. Pick and process tea with a farm family (pin approximate)."],
       ["Lung Vai ancient tea village", 22.7700, 104.9500, "tea", "Ancient Shan Tuyet tea trees about 13 km from Ha Giang city. Ask the loop guide to stop (pin approximate)."],
       ["Reaching Out Teahouse", 15.8771, 108.3271, "tea", "131 Tran Phu. Silent teahouse run by deaf and hard-of-hearing staff. Tasting sets.", "https://reachingoutvietnam.com/"],
-      ["Royal tea, Hue Citadel", 16.4705, 107.5805, "tea", "Nguyen-court tea ceremony at Dong Khuyet Dai inside the Citadel. Book a day ahead (pin approximate)."]
+      ["Royal tea, Hue Citadel", 16.4705, 107.5805, "tea", "Nguyen-court tea ceremony at Dong Khuyet Dai inside the Citadel. Book a day ahead (pin approximate)."],
+      ["An Bang beach surf", 15.9165, 108.3420, "surf", "Beginner lessons, about 3 km from Hoi An. Small late-season waves in March (pin approximate)."],
+      ["Ha My beach", 15.9450, 108.3600, "surf", "Quieter beach north of An Bang, usually bigger waves (pin approximate)."],
+      ["My Khe beach, Da Nang", 16.0610, 108.2470, "surf", "Da Nang's main surf beach: board rentals and lessons (pin approximate)."]
     ];
     var route = [
       [21.2187,105.8042],[21.0340,105.8500],[22.8233,104.9836],[23.0650,104.9980],[23.2785,105.3610],[23.3633,105.3172],
