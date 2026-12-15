@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
+  <script>try{var t=localStorage.getItem("theme");if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <title>Translator — Vietnam &amp; Angkor — KF0FHA</title>
   <meta name="description" content="Vietnam and Angkor Wat trip plan, March 2027: Translator.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📻</text></svg>">
@@ -22,6 +23,7 @@
         <a href="../index.html">HOME</a>
         <a href="../travel.html" aria-current="page">TRAVEL PLANS</a>
       </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to night mode" title="Night mode">&#9790;</button>
     </div>
   </header>
 
@@ -254,5 +256,6 @@
     langSel.onchange = setLang; setLang();
   })();
   </script>
+  <script src="../theme.js" defer></script>
 </body>
 </html>
