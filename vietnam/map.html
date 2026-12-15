@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Map — Vietnam &amp; Angkor — KF0FHA</title>
+  <meta name="description" content="Vietnam and Angkor Wat trip plan, March 2027: Map.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📻</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="vietnam.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+</head>
+<body>
+  <header class="radio">
+    <div class="radio-inner">
+      <a class="callsign" href="../index.html">KF0FHA<small>HOBBY LOG</small></a>
+      <nav class="dial" aria-label="Main">
+        <a href="../index.html">HOME</a>
+        <a href="../travel.html" aria-current="page">TRAVEL PLANS</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wide">
+    <section class="card">
+      <p class="subtitle" style="margin-bottom:0.4rem">Vietnam &amp; Angkor · Mar 10–28, 2027</p>
+      <nav class="subnav" aria-label="Vietnam trip">
+        <a href="index.html">Plan & Itinerary</a>
+        <a href="map.html" aria-current="page">Map</a>
+        <a href="flights.html">Flights</a>
+        <a href="food.html">Food</a>
+        <a href="adventure.html">Adventure</a>
+      </nav>
+      <h1>Expedition Map</h1>
+      <p class="lede">The dashed line is the route. Click any pin for details and a Google Maps link. Pins are placed by hand, so use the link to get exact directions.</p>
+      <div class="legend">
+        <span style="--c:#3b2a1a">Overnight stop</span>
+        <span style="--c:#2f6b4f">Hike / view</span>
+        <span style="--c:#5b3f8c">Cave</span>
+        <span style="--c:#1f6f9c">Climb / dive</span>
+        <span style="--c:#b08a3e">Craft / artisan</span>
+        <span style="--c:#9c3d1f">Food / culture</span>
+        <span style="--c:#777">Airport</span>
+      </div>
+      <div id="map" role="region" aria-label="Trip map"></div>
+      <h2>Legs of the journey</h2>
+      <ol>
+        <li>Hanoi → Ha Giang Loop → Hanoi (bus + easy riders)</li>
+        <li>Hanoi → Cat Ba / Lan Ha Bay → Hanoi airport (private van)</li>
+        <li>Hanoi ✈ Siem Reap ✈ Da Nang</li>
+        <li>Hoi An → Hai Van Pass → Hue → Phong Nha (private van)</li>
+        <li>Dong Hoi ✈ Hanoi ✈ home</li>
+      </ol>
+      <p class="fineprint">Prices, schedules and rules were checked in December 2026 and will change. Confirm everything with the operator before booking.</p>
+    </section>
+  </main>
+
+  <footer>KF0FHA · HOBBY LOG · 73</footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script>
+  (function () {
+    var C = { stay:"#3b2a1a", hike:"#2f6b4f", cave:"#5b3f8c", water:"#1f6f9c", craft:"#b08a3e", food:"#9c3d1f", air:"#777777" };
+    // [name, lat, lng, category, note, optional link]
+    var P = [
+      ["Hanoi Old Quarter", 21.0340, 105.8500, "stay", "Mar 12–13, 16, 26. Street food, Hoan Kiem Lake, Temple of Literature."],
+      ["Temple of Literature", 21.0293, 105.8355, "food", "Vietnam's first university (1070). Go early morning."],
+      ["Bat Trang pottery village", 20.9760, 105.9130, "craft", "Wheel-throwing and painting classes, kilns to shop."],
+      ["Noi Bai Airport (HAN)", 21.2187, 105.8042, "air", "Arrive Mar 12. Fly to Siem Reap Mar 19. Fly home Mar 27."],
+      ["Ha Giang city", 22.8233, 104.9836, "stay", "Start and end of the loop. Easy riders meet you here."],
+      ["Heaven Gate, Quan Ba", 23.0650, 104.9980, "hike", "First big viewpoint and the Twin Mountains."],
+      ["Lung Tam linen weaving", 23.0680, 105.0310, "craft", "Hmong hemp weaving and indigo cooperative."],
+      ["Dong Van", 23.2785, 105.3610, "stay", "Night Mar 14. Old town and stone-walled houses."],
+      ["Lung Cu flag tower", 23.3633, 105.3172, "hike", "Northernmost point of Vietnam, stairs to the top."],
+      ["Ma Pi Leng Pass", 23.2370, 105.4050, "hike", "Skywalk viewpoint above the Nho Que river canyon. Boat trip below."],
+      ["Du Gia", 22.9200, 105.1900, "stay", "Night Mar 15. Waterfall swim and rice valleys."],
+      ["Cat Ba town", 20.7230, 107.0480, "stay", "Mar 17–18. Harbor seafood, climbing shops."],
+      ["Ngu Lam peak, Cat Ba NP", 20.8020, 107.0020, "hike", "Short steep jungle climb to a lookout tower."],
+      ["Lan Ha Bay", 20.7650, 107.0900, "water", "Deep-water soloing, beach top-rope crags, kayaking."],
+      ["Siem Reap", 13.3610, 103.8600, "stay", "Mar 19–20. Pool villa, night market, Pub Street."],
+      ["Angkor Wat", 13.4125, 103.8670, "hike", "Sunrise Mar 20. 3-day Angkor Pass needed."],
+      ["Bayon (Angkor Thom)", 13.4411, 103.8590, "hike", "The giant stone faces."],
+      ["Ta Prohm", 13.4350, 103.8890, "hike", "Trees growing through the temple walls."],
+      ["Banteay Srei", 13.5990, 103.9630, "hike", "Pink sandstone carvings, about 35 km north. Mar 21 morning."],
+      ["Artisans Angkor", 13.3550, 103.8520, "craft", "Free workshop tours: stone, wood, lacquer, silk.", "https://artisansangkor.com/"],
+      ["Siem Reap Angkor Intl (SAI)", 13.3700, 104.2200, "air", "New airport about 45 km east of town (pin approximate). Fly to Da Nang Mar 21."],
+      ["Da Nang Airport (DAD)", 16.0439, 108.1993, "air", "Land Mar 21 from Siem Reap."],
+      ["Hoi An Ancient Town", 15.8770, 108.3280, "stay", "Mar 21–23. Villa, lanterns, tailors, food tour."],
+      ["Kim Bong carpentry village", 15.8700, 108.3360, "craft", "Wood carving across the river from the old town."],
+      ["Thanh Ha pottery village", 15.8780, 108.3080, "craft", "Pottery by bike."],
+      ["An Bang beach", 15.9140, 108.3400, "food", "Beach bars and seafood shacks."],
+      ["Cham Islands", 15.9550, 108.5150, "water", "Dive and snorkel day, Mar 23 (season starts about March)."],
+      ["Marble Mountains", 16.0040, 108.2630, "hike", "Cave pagodas and a summit viewpoint. Stop on Mar 24."],
+      ["Hai Van Pass", 16.1960, 108.1290, "hike", "Old fort at the top, big coastal views."],
+      ["Hue Imperial Citadel", 16.4690, 107.5780, "stay", "Night Mar 24. Citadel and street-food tour."],
+      ["Phong Nha (Son Trach)", 17.6010, 106.3080, "stay", "Night Mar 25. Farmstays, Oxalis office."],
+      ["Paradise Cave", 17.5230, 106.2240, "cave", "1 km boardwalk through a giant dry cave."],
+      ["Dark Cave", 17.5850, 106.2830, "cave", "Zipline in, mud bath, kayak out."],
+      ["Tu Lan / Hang Tien area", 17.8000, 105.9800, "cave", "Oxalis wild-cave treks with river swims (pin approximate).", "https://oxalisadventure.com/tour/tu-lan-cave-encounter/"],
+      ["Hang En (swap option)", 17.4700, 106.2900, "cave", "2-day trek and camp inside the world's 3rd-largest cave (pin approximate).", "https://oxalisadventure.com/tour/hang-en-cave-adventure/"],
+      ["Dong Hoi Airport (VDH)", 17.5150, 106.5900, "air", "Evening flight to Hanoi, Mar 26."]
+    ];
+    var route = [
+      [21.2187,105.8042],[21.0340,105.8500],[22.8233,104.9836],[23.0650,104.9980],[23.2785,105.3610],[23.3633,105.3172],
+      [23.2370,105.4050],[22.9200,105.1900],[22.8233,104.9836],[21.0340,105.8500],[20.7230,107.0480],[21.2187,105.8042],
+      [13.3700,104.2200],[13.3610,103.8600],[13.3700,104.2200],[16.0439,108.1993],[15.8770,108.3280],[16.0040,108.2630],
+      [16.1960,108.1290],[16.4690,107.5780],[17.6010,106.3080],[17.5150,106.5900],[21.2187,105.8042]
+    ];
+    var map = L.map("map", { scrollWheelZoom: false });
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 18,
+      attribution: "&copy; <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors"
+    }).addTo(map);
+    L.polyline(route, { color: "#9c3d1f", weight: 2.5, dashArray: "6 7", opacity: 0.9 }).addTo(map);
+    var bounds = [];
+    P.forEach(function (p) {
+      var gm = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p[0]);
+      var html = "<b>" + p[0] + "</b><br>" + p[4] + "<br><a href='" + gm + "' target='_blank' rel='noopener'>Google Maps</a>" +
+        (p[5] ? " · <a href='" + p[5] + "' target='_blank' rel='noopener'>Website</a>" : "");
+      L.circleMarker([p[1], p[2]], {
+        radius: p[3] === "stay" ? 8 : 6.5, color: "#3b2a1a", weight: 1.2,
+        fillColor: C[p[3]], fillOpacity: 0.95
+      }).addTo(map).bindPopup(html);
+      bounds.push([p[1], p[2]]);
+    });
+    map.fitBounds(bounds, { padding: [20, 20] });
+    map.on("click", function () { map.scrollWheelZoom.enable(); });
+  })();
+  </script>
+</body>
+</html>
