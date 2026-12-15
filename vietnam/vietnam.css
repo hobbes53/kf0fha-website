@@ -194,3 +194,20 @@ html[data-theme="dark"] .msg.them { background: #0c1810; }
 html[data-theme="dark"] .tr-bar select, html[data-theme="dark"] .tr-type select, html[data-theme="dark"] .tr-type input { background: #0d0a06; color: var(--ink); }
 html[data-theme="dark"] .tr-type button { background: #2a1f0e; color: var(--dial-glow); }
 html[data-theme="dark"] .mic { border-color: #6b5524; }
+
+/* votes */
+.votebar { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; align-items: center; margin: 0.5rem 0 1rem; padding: 0.6rem 0.8rem; border: 1px dashed rgba(107,81,54,0.5); font-size: 0.95rem; }
+.votebar input, .votebar select { font: inherit; font-size: 0.95rem; padding: 0.25rem 0.45rem; border: 1px solid var(--ink-soft); background: #fff; color: var(--ink); margin-left: 0.3rem; }
+.votebar input { width: 9.5rem; }
+.votemsg { color: var(--rust); font-style: italic; }
+.vote { display: flex; gap: 0.45rem; align-items: center; margin-top: 0.6rem; padding-top: 0.5rem; border-top: 1px dotted rgba(107,81,54,0.4); }
+.vote button { font-family: "Special Elite", "Courier New", monospace; font-size: 0.9rem; padding: 0.3rem 0.65rem; border: 1px solid var(--ink-soft); background: transparent; color: var(--ink); cursor: pointer; min-width: 3.2rem; touch-action: manipulation; }
+.vote button.up:hover, .vote button.up:active { background: rgba(47,107,79,0.15); }
+.vote button.down:hover, .vote button.down:active { background: rgba(156,61,31,0.12); }
+.vote .score { margin-left: auto; font-family: "Special Elite", "Courier New", monospace; font-size: 1rem; color: var(--ink-soft); }
+.vote .score.pos { color: #2f6b4f; }
+.vote .score.neg { color: var(--rust); }
+html[data-theme="dark"] .votebar { border-color: rgba(176,138,62,0.4); }
+html[data-theme="dark"] .votebar input, html[data-theme="dark"] .votebar select { background: #0d0a06; }
+html[data-theme="dark"] .vote { border-top-color: rgba(176,138,62,0.3); }
+html[data-theme="dark"] .vote .score.pos { color: #7cc49a; }
