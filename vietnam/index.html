@@ -36,7 +36,7 @@
         <a href="translator.html">Translator</a>
       </nav>
       <h1>Expedition Map</h1>
-      <p class="lede">Use the checkboxes to filter waypoints by category. The dashed line is the route. Click any pin for details and a Google Maps link. Pins are placed by hand, so use the link to get exact directions.</p>
+      <p class="lede">Use the checkboxes to filter waypoints by category. The dashed red line is Route A (round trip to Hanoi). Tick Route B to see the no-backtracking version, which flies home from Siem Reap. Click any pin for details and a Google Maps link. Pins are placed by hand, so use the link to get exact directions.</p>
       <div class="legend filters" id="filters" aria-label="Filter waypoints by category">
         <label style="--c:#3b2a1a"><input type="checkbox" data-cat="stay" checked><span>Overnight stop</span></label>
         <label style="--c:#2f6b4f"><input type="checkbox" data-cat="hike" checked><span>Hike / view</span></label>
@@ -45,12 +45,13 @@
         <label style="--c:#b08a3e"><input type="checkbox" data-cat="craft" checked><span>Craft / artisan</span></label>
         <label style="--c:#9c3d1f"><input type="checkbox" data-cat="food" checked><span>Food / culture</span></label>
         <label style="--c:#777"><input type="checkbox" data-cat="air" checked><span>Airport</span></label>
-        <label style="--c:#9c3d1f"><input type="checkbox" id="showRoute" checked><span class="route-key">Route line</span></label>
+        <label style="--c:#9c3d1f"><input type="checkbox" id="showRoute" checked><span class="route-key">Route A (round trip)</span></label>
+        <label style="--c:#1f6f9c"><input type="checkbox" id="showRouteB"><span class="route-key b">Route B (no backtrack)</span></label>
         <button type="button" class="fbtn" id="fAll">Show all</button>
         <button type="button" class="fbtn" id="fNone">Hide all</button>
       </div>
       <div id="map" role="region" aria-label="Trip map"></div>
-      <h2>Legs of the journey</h2>
+      <h2>Legs of the journey (Route A)</h2>
       <ol>
         <li>Hanoi → Ha Giang Loop → Hanoi (bus + easy riders)</li>
         <li>Hanoi → Cat Ba / Lan Ha Bay → Hanoi airport (private van)</li>
@@ -58,6 +59,7 @@
         <li>Hoi An → Hai Van Pass → Hue → Phong Nha (private van)</li>
         <li>Dong Hoi ✈ Hanoi ✈ home</li>
       </ol>
+      <p><b>Route B:</b> Hanoi → Ha Giang → Cat Ba → ✈ Dong Hoi → Phong Nha → Hue → Hai Van Pass → Hoi An → ✈ Siem Reap → ✈ home. See the <a href="plan.html">Plan</a> page.</p>
       <p class="fineprint">Prices, schedules and rules were checked in December 2026 and will change. Confirm everything with the operator before booking.</p>
     </section>
   </main>
@@ -66,6 +68,7 @@
   <style>
     .filters label { display:inline-flex; align-items:center; gap:0.3rem; cursor:pointer; border:1px solid rgba(107,81,54,0.35); padding:0.2rem 0.55rem; background:rgba(255,252,240,0.6); }
     .filters label span::before { content:""; display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:0.35rem; background:var(--c); border:1px solid #3b2a1a; vertical-align:-1px; }
+    .filters label span.route-key.b::before { border-top-style: dotted; }
     .filters label span.route-key::before { width:18px; height:0; border-radius:0; border:none; border-top:2.5px dashed var(--c); vertical-align:3px; }
     .filters input { accent-color:#9c3d1f; margin:0; }
     .filters input:not(:checked) + span { opacity:0.45; text-decoration:line-through; }
@@ -121,12 +124,19 @@
       [13.3700,104.2200],[13.3610,103.8600],[13.3700,104.2200],[16.0439,108.1993],[15.8770,108.3280],[16.0040,108.2630],
       [16.1960,108.1290],[16.4690,107.5780],[17.6010,106.3080],[17.5150,106.5900],[21.2187,105.8042]
     ];
+    var routeB = [
+      [21.2187,105.8042],[21.0340,105.8500],[22.8233,104.9836],[23.0650,104.9980],[23.2785,105.3610],[23.3633,105.3172],
+      [23.2370,105.4050],[22.9200,105.1900],[22.8233,104.9836],[21.0340,105.8500],[20.7230,107.0480],[21.2187,105.8042],
+      [17.5150,106.5900],[17.6010,106.3080],[16.4690,107.5780],[16.1960,108.1290],[16.0040,108.2630],[15.8770,108.3280],
+      [16.0439,108.1993],[13.3700,104.2200],[13.3610,103.8600]
+    ];
     var map = L.map("map", { scrollWheelZoom: false });
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 18,
       attribution: "&copy; <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors"
     }).addTo(map);
     var routeLine = L.polyline(route, { color: "#9c3d1f", weight: 2.5, dashArray: "6 7", opacity: 0.9 }).addTo(map);
+    var routeLineB = L.polyline(routeB, { color: "#1f6f9c", weight: 2.5, dashArray: "2 6", opacity: 0.9 });
     var groups = {}; Object.keys(C).forEach(function (k) { groups[k] = L.layerGroup().addTo(map); });
     var bounds = [];
     P.forEach(function (p) {
@@ -149,9 +159,12 @@
       });
       var r = document.getElementById("showRoute");
       if (r.checked) { if (!map.hasLayer(routeLine)) map.addLayer(routeLine); } else map.removeLayer(routeLine);
+      var rb = document.getElementById("showRouteB");
+      if (rb.checked) { if (!map.hasLayer(routeLineB)) map.addLayer(routeLineB); } else map.removeLayer(routeLineB);
     }
     boxes.forEach(function (b) { b.addEventListener("change", sync); });
     document.getElementById("showRoute").addEventListener("change", sync);
+    document.getElementById("showRouteB").addEventListener("change", sync);
     document.getElementById("fAll").onclick = function () { boxes.forEach(function (b) { b.checked = true; }); sync(); };
     document.getElementById("fNone").onclick = function () { boxes.forEach(function (b) { b.checked = false; }); sync(); };
   })();
