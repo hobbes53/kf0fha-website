@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Translator — Vietnam &amp; Angkor — KF0FHA</title>
+  <meta name="description" content="Vietnam and Angkor Wat trip plan, March 2027: Translator.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📻</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="vietnam.css">
+</head>
+<body>
+  <header class="radio">
+    <div class="radio-inner">
+      <a class="callsign" href="../index.html">KF0FHA<small>HOBBY LOG</small></a>
+      <nav class="dial" aria-label="Main">
+        <a href="../index.html">HOME</a>
+        <a href="../travel.html" aria-current="page">TRAVEL PLANS</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wide">
+    <section class="card">
+      <p class="subtitle" style="margin-bottom:0.4rem">Vietnam &amp; Angkor · Mar 10–28, 2027</p>
+      <nav class="subnav" aria-label="Vietnam trip">
+        <a href="index.html">Map</a>
+        <a href="plan.html">Plan & Itinerary</a>
+        <a href="flights.html">Flights</a>
+        <a href="food.html">Food</a>
+        <a href="adventure.html">Adventure</a>
+        <a href="translator.html" aria-current="page">Translator</a>
+      </nav>
+      <h1>Two-Way Translator</h1>
+      <p class="lede">Talk or type. Tap your mic and speak English, or hand the phone over and let them tap theirs. Each translation shows up as a message and gets read out loud.</p>
+
+      <div class="tr-bar">
+        <label>Other language
+          <select id="lang">
+            <option value="vi" selected>Tiếng Việt (Vietnamese)</option>
+            <option value="km">ភាសាខ្មែរ (Khmer, for Cambodia)</option>
+          </select>
+        </label>
+        <label class="tr-check"><input type="checkbox" id="autoSpeak" checked> Read translations aloud</label>
+      </div>
+
+      <div class="tr-mics">
+        <button class="mic me" id="micMe" type="button"><span class="dot"></span><b>Me</b><small>Speak English</small></button>
+        <button class="mic them" id="micThem" type="button"><span class="dot"></span><b id="themLabel">Họ / Them</b><small id="themHint">Nói tiếng Việt</small></button>
+      </div>
+      <p class="fineprint" id="micNote"></p>
+
+      <div class="tr-log" id="log" aria-live="polite">
+        <p class="tr-empty">Conversation will appear here.</p>
+      </div>
+
+      <form class="tr-type" id="typeForm">
+        <select id="dir" aria-label="Direction">
+          <option value="me">English → them</option>
+          <option value="them">Them → English</option>
+        </select>
+        <input id="text" type="text" placeholder="Type something to translate…" autocomplete="off">
+        <button type="submit">Translate</button>
+      </form>
+      <p><button type="button" class="linkbtn" id="clearLog">Clear conversation</button></p>
+
+      <h2>Quick phrases (work offline)</h2>
+      <p class="fineprint">Tap a phrase to show it big and hear it, so you can point at the screen.</p>
+      <div class="phrases" id="phrases"></div>
+
+      <h2>Tips</h2>
+      <ul>
+        <li>Works best in <b>Chrome</b> (Android, Windows, Mac) or <b>Safari</b> (iPhone). Firefox can't do voice input, but typing still works.</li>
+        <li>The first time you tap a mic, your browser asks to use the microphone. Allow it.</li>
+        <li>Short, simple sentences translate best. Speak, pause, and let it finish.</li>
+        <li>Translation needs data (eSIM or Wi-Fi). The quick phrases work without signal.</li>
+        <li>Privacy: your text is sent to Google Translate (or MyMemory as a backup) to translate. Don't use it for passwords or card numbers.</li>
+        <li>On an iPhone, use Share → <b>Add to Home Screen</b> to open it like an app.</li>
+      </ul>
+      <p class="fineprint">Prices, schedules and rules were checked in December 2026 and will change. Confirm everything with the operator before booking.</p>
+    </section>
+  </main>
+
+  <footer>KF0FHA · HOBBY LOG · 73</footer>
+  <style>
+    .tr-bar { display:flex; flex-wrap:wrap; gap:1rem 1.5rem; align-items:center; margin:1rem 0; }
+    .tr-bar select, .tr-type select, .tr-type input { font:inherit; font-size:1rem; padding:0.45rem 0.6rem; border:1px solid var(--ink-soft); background:#fffaf0; color:var(--ink); }
+    .tr-check { font-size:1rem; }
+    .tr-mics { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .mic { display:flex; flex-direction:column; align-items:center; gap:0.2rem; padding:1.1rem 0.5rem; border:2px solid var(--brass); background:var(--dial); color:#c9b48a; cursor:pointer; font-family:"Special Elite","Courier New",monospace; letter-spacing:0.08em; border-radius:6px; box-shadow:inset 0 0 12px rgba(0,0,0,0.8); }
+    .mic b { font-size:1.3rem; color:var(--dial-glow); font-weight:normal; }
+    .mic small { font-size:0.85rem; }
+    .mic .dot { width:16px; height:16px; border-radius:50%; background:#5a2a1a; border:1px solid #000; }
+    .mic.listening .dot { background:#ff4a2a; box-shadow:0 0 12px #ff4a2a; animation:pulse 1s infinite; }
+    .mic.listening { border-color:#ff4a2a; }
+    @keyframes pulse { 50% { opacity:0.35; } }
+    .tr-log { min-height:180px; max-height:460px; overflow-y:auto; margin:1rem 0; padding:0.8rem; border:1px solid rgba(107,81,54,0.45); background:rgba(255,252,240,0.7); }
+    .tr-empty { color:var(--ink-soft); font-style:italic; margin:0; }
+    .msg { max-width:85%; margin:0.5rem 0; padding:0.55rem 0.8rem; border:1px solid rgba(107,81,54,0.4); }
+    .msg.me { margin-left:auto; background:#f3e6c8; }
+    .msg.them { margin-right:auto; background:#e3ecdf; }
+    .msg .src { font-size:0.9rem; color:var(--ink-soft); }
+    .msg .dst { font-size:1.35rem; line-height:1.35; margin-top:0.15rem; }
+    .msg button { font:inherit; font-size:0.85rem; margin-top:0.3rem; background:none; border:1px solid var(--ink-soft); cursor:pointer; padding:0.1rem 0.5rem; color:var(--ink); }
+    .tr-type { display:flex; gap:0.5rem; flex-wrap:wrap; }
+    .tr-type input { flex:1 1 220px; }
+    .tr-type button, .linkbtn { font-family:"Special Elite","Courier New",monospace; font-size:0.95rem; padding:0.45rem 1rem; background:var(--ink); color:var(--dial-glow); border:none; cursor:pointer; }
+    .linkbtn { background:none; color:var(--rust); padding:0; text-decoration:underline dotted; }
+    .phrases { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:0.6rem; }
+    .phrase { text-align:left; font:inherit; border:1px solid rgba(107,81,54,0.4); background:rgba(255,252,240,0.7); padding:0.6rem 0.8rem; cursor:pointer; color:var(--ink); }
+    .phrase .en { font-size:0.9rem; color:var(--ink-soft); display:block; }
+    .phrase .tx { font-size:1.15rem; display:block; }
+    .phrase .say { font-size:0.85rem; font-style:italic; color:var(--rust); display:block; }
+    .big { position:fixed; inset:0; background:rgba(30,20,12,0.92); color:#fff8e6; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:2rem; z-index:9999; cursor:pointer; }
+    .big .tx { font-size:clamp(2.2rem,9vw,4.5rem); line-height:1.2; }
+    .big .en { margin-top:1rem; font-size:1.2rem; color:#d8c69c; }
+    @media (max-width:560px) { .mic b { font-size:1.1rem; } .msg { max-width:95%; } }
+  </style>
+  <script>
+  (function () {
+    var LANGS = {
+      vi: { name: "Vietnamese", rec: "vi-VN", tts: "vi", them: "Họ / Them", hint: "Nói tiếng Việt" },
+      km: { name: "Khmer", rec: "km-KH", tts: "km", them: "គេ / Them", hint: "និយាយខ្មែរ" }
+    };
+    var PHRASES = {
+      vi: [
+        ["Hello", "Xin chào", "sin chow"], ["Thank you", "Cảm ơn", "gahm uhn"],
+        ["How much is this?", "Cái này bao nhiêu tiền?", "kai nai bow nyew tee-en"],
+        ["Too expensive!", "Đắt quá!", "dat kwah"], ["Not spicy, please", "Không cay", "khom kai"],
+        ["I'm vegetarian", "Tôi ăn chay", "toy an chai"], ["Delicious!", "Ngon quá!", "ngon kwah"],
+        ["The bill, please", "Tính tiền", "ting tee-en"], ["Where is the toilet?", "Nhà vệ sinh ở đâu?", "nya veh sing uh dow"],
+        ["Excuse me / Sorry", "Xin lỗi", "sin loy"], ["No, thank you", "Không, cảm ơn", "khom, gahm uhn"],
+        ["Cheers! (1, 2, 3, drink!)", "Một, hai, ba, dzô!", "moht, hai, bah, yo"]
+      ],
+      km: [
+        ["Hello", "សួស្តី", "suo-sdei"], ["Thank you", "អរគុណ", "aw-kun"],
+        ["How much?", "ថ្លៃប៉ុន្មាន?", "tlai pon-man"], ["Too expensive", "ថ្លៃពេក", "tlai pek"],
+        ["Not spicy", "កុំហឹរ", "kom heu"], ["Delicious!", "ឆ្ងាញ់ណាស់!", "chngain nah"],
+        ["No, thank you", "ទេ អរគុណ", "tay, aw-kun"], ["Excuse me / Sorry", "សុំទោស", "som toh"]
+      ]
+    };
+    var $ = function (id) { return document.getElementById(id); };
+    var logEl = $("log"), langSel = $("lang");
+    function L() { return LANGS[langSel.value]; }
+
+    // ---------- translation ----------
+    function translate(text, from, to) {
+      var g = "https://translate.googleapis.com/translate_a/single?client=gtx&dt=t&sl=" + from + "&tl=" + to + "&q=" + encodeURIComponent(text);
+      return fetch(g).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (d) { return d[0].map(function (p) { return p[0]; }).join(""); })
+        .catch(function () {
+          var m = "https://api.mymemory.translated.net/get?langpair=" + from + "|" + to + "&q=" + encodeURIComponent(text);
+          return fetch(m).then(function (r) { return r.json(); }).then(function (d) { return d.responseData.translatedText; });
+        });
+    }
+
+    // ---------- speech out ----------
+    function pickVoice(code) {
+      var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+      return vs.find(function (v) { return v.lang && v.lang.toLowerCase().indexOf(code) === 0; });
+    }
+    if (window.speechSynthesis) speechSynthesis.onvoiceschanged = function () {};
+    function speak(text, code) {
+      var v = pickVoice(code);
+      if (v) {
+        speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; u.rate = 0.9;
+        speechSynthesis.speak(u); return;
+      }
+      // Fallback: Google Translate's voice, in chunks under 190 characters
+      var parts = text.match(/.{1,190}(\s|$)/g) || [text], i = 0;
+      (function next() {
+        if (i >= parts.length) return;
+        var a = new Audio("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=" + code + "&q=" + encodeURIComponent(parts[i++].trim()));
+        a.onended = next; a.play().catch(function () {});
+      })();
+    }
+
+    // ---------- conversation log ----------
+    function addMsg(who, src, dst, dstCode) {
+      var e = logEl.querySelector(".tr-empty"); if (e) e.remove();
+      var d = document.createElement("div"); d.className = "msg " + who;
+      d.innerHTML = '<div class="src"></div><div class="dst"></div><button type="button">🔊 Play</button>';
+      d.querySelector(".src").textContent = src;
+      d.querySelector(".dst").textContent = dst;
+      d.querySelector("button").onclick = function () { speak(dst, dstCode); };
+      logEl.appendChild(d); logEl.scrollTop = logEl.scrollHeight;
+      if ($("autoSpeak").checked) speak(dst, dstCode);
+    }
+    function run(who, text) {
+      text = (text || "").trim(); if (!text) return;
+      var other = langSel.value;
+      var from = who === "me" ? "en" : other, to = who === "me" ? other : "en";
+      translate(text, from, to).then(function (out) { addMsg(who, text, out, to); })
+        .catch(function () { addMsg(who, text, "⚠ Couldn't translate. Check your data connection.", to); });
+    }
+
+    // ---------- speech in ----------
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null, active = null;
+    if (!SR) {
+      $("micNote").textContent = "Voice input isn't supported in this browser. Use Chrome or Safari, or type below.";
+      $("micMe").disabled = $("micThem").disabled = true;
+    }
+    function listen(who) {
+      if (!SR) return;
+      if (rec) { rec.stop(); if (active === who) return; }
+      rec = new SR(); active = who;
+      rec.lang = who === "me" ? "en-US" : L().rec;
+      rec.interimResults = false; rec.maxAlternatives = 1;
+      var btn = who === "me" ? $("micMe") : $("micThem");
+      btn.classList.add("listening");
+      rec.onresult = function (e) { run(who, e.results[0][0].transcript); };
+      rec.onerror = function (e) {
+        $("micNote").textContent = e.error === "not-allowed" ? "Microphone blocked. Allow mic access in your browser settings." :
+          (e.error === "language-not-supported" ? "This browser can't listen in that language. Type instead." : "");
+      };
+      rec.onend = function () { btn.classList.remove("listening"); rec = null; active = null; };
+      try { rec.start(); } catch (err) { btn.classList.remove("listening"); }
+    }
+    $("micMe").onclick = function () { listen("me"); };
+    $("micThem").onclick = function () { listen("them"); };
+
+    // ---------- typing ----------
+    $("typeForm").onsubmit = function (e) { e.preventDefault(); run($("dir").value, $("text").value); $("text").value = ""; };
+    $("clearLog").onclick = function () { logEl.innerHTML = '<p class="tr-empty">Conversation will appear here.</p>'; };
+
+    // ---------- phrases ----------
+    function showBig(p, code) {
+      var o = document.createElement("div"); o.className = "big";
+      o.innerHTML = '<div class="tx"></div><div class="en"></div><div class="en">tap to close</div>';
+      o.querySelector(".tx").textContent = p[1]; o.querySelector(".en").textContent = p[0] + " · " + p[2];
+      o.onclick = function () { o.remove(); }; document.body.appendChild(o); speak(p[1], code);
+    }
+    function renderPhrases() {
+      var code = langSel.value, box = $("phrases"); box.innerHTML = "";
+      PHRASES[code].forEach(function (p) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "phrase";
+        b.innerHTML = '<span class="en"></span><span class="tx"></span><span class="say"></span>';
+        b.querySelector(".en").textContent = p[0]; b.querySelector(".tx").textContent = p[1]; b.querySelector(".say").textContent = "“" + p[2] + "”";
+        b.onclick = function () { showBig(p, code); }; box.appendChild(b);
+      });
+    }
+    function setLang() {
+      var l = L(); $("themLabel").textContent = l.them; $("themHint").textContent = l.hint;
+      $("dir").options[0].text = "English → " + l.name; $("dir").options[1].text = l.name + " → English";
+      renderPhrases();
+    }
+    langSel.onchange = setLang; setLang();
+  })();
+  </script>
+</body>
+</html>
