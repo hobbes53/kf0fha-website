@@ -116,3 +116,51 @@ ul.links li { margin: 0.35rem 0; }
   #map { height: 480px; }
   table.log td:first-child { white-space: normal; }
 }
+
+/* ---------- Phone-friendly layout ---------- */
+@media (max-width: 640px) {
+  main.wide { padding: 1.25rem 0.6rem 2.5rem; }
+  .card { padding: 1.4rem 1rem; outline-offset: 3px; }
+  h1 { font-size: 1.9rem; }
+  h2 { font-size: 1.4rem; }
+  .lede { font-size: 1.08rem; }
+
+  /* Tabs: one swipeable row instead of three wrapped rows */
+  .subnav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin: 0 -1rem 1.25rem;
+    padding: 0 1rem 0.4rem;
+  }
+  .subnav::-webkit-scrollbar { display: none; }
+  .subnav a { flex: 0 0 auto; padding: 0.55rem 0.9rem; }
+
+  /* Tables become stacked cards */
+  table.log, table.log tbody, table.log tr, table.log td { display: block; width: 100%; }
+  table.log tr:first-child { display: none; }
+  table.log tr {
+    border: 1px solid rgba(107, 81, 54, 0.35);
+    background: rgba(255, 252, 240, 0.55);
+    margin: 0 0 0.6rem;
+    padding: 0.45rem 0.7rem;
+  }
+  table.log td { border: none; padding: 0.15rem 0; }
+  table.log td:first-child { white-space: normal; font-size: 0.95rem; }
+  table.log td:nth-child(3) { font-size: 0.9rem; color: var(--ink-soft); font-style: italic; }
+  table.log td:nth-child(3)::before { content: "→ "; }
+
+  .grid { grid-template-columns: 1fr; }
+  #map { height: 70vh; min-height: 380px; }
+  .filters { gap: 0.45rem; font-size: 0.9rem; }
+  .filters label { padding: 0.35rem 0.6rem; }
+  ul.links li { margin: 0.6rem 0; }
+}
+
+@media (max-width: 640px) {
+  table.money td:nth-child(2), table.money td:nth-child(3) { display: inline-block; width: auto; margin-right: 1rem; font-style: normal; color: var(--ink); }
+  table.money td:nth-child(2)::before { content: "Low "; color: var(--ink-soft); }
+  table.money td:nth-child(3)::before { content: "High "; color: var(--ink-soft); }
+  table.money td:first-child { font-size: 1rem; }
+}
