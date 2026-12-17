@@ -230,3 +230,6 @@ html[data-theme="dark"] .fplane { color: #7cc0e8; text-shadow: none; }
 /* glossary links */
 a.gloss { color: inherit; text-decoration: underline dotted var(--rust); text-underline-offset: 3px; }
 a.gloss:hover { color: var(--rust); }
+
+/* Adventure card place links */
+.tile p.placelinks { font-size: 0.85rem; margin-top: 0.5rem; }
