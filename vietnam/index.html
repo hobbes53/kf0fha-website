@@ -40,7 +40,7 @@
         <a href="suggestions.html">Suggestions</a>
       </nav>
       <h1>Expedition Map</h1>
-      <p class="lede">Use the checkboxes to filter waypoints by category. The dotted blue line is Route B, the main plan: into Hanoi, south through Phong Nha, Hue and Hoi An, and home from Siem Reap. Tick Route A to see the round-trip alternative. Click any pin for details plus Google Maps and Apple Maps links. Pins are placed by hand, so use the link to get exact directions.</p>
+      <p class="lede">Tap a category to filter. Blue dotted line = the plan. Tap a pin for details and links.</p>
       <div class="legend filters" id="filters" aria-label="Filter waypoints by category">
         <label style="--c:#3b2a1a"><input type="checkbox" data-cat="stay" checked><span>Overnight stop</span></label>
         <label style="--c:#2f6b4f"><input type="checkbox" data-cat="hike" checked><span>Hike / view</span></label>
@@ -145,6 +145,8 @@
       [17.5150,106.5900],[17.6010,106.3080],[16.4690,107.5780],[16.1960,108.1290],[16.0040,108.2630],[15.8770,108.3280],
       [16.0439,108.1993],[13.3700,104.2200],[13.3610,103.8600]
     ];
+    // Wikipedia links for landmarks (businesses and tour shops have no article)
+    var WIKI = {"Hanoi Old Quarter": "Old Quarter, Hanoi", "Temple of Literature": "Temple of Literature, Hanoi", "Bat Trang pottery village": "Bát Tràng", "Ha Giang city": "Hà Giang", "Dong Van": "Đồng Văn Karst Plateau", "Lung Cu flag tower": "Lũng Cú", "Ma Pi Leng Pass": "Mã Pí Lèng Pass", "Cat Ba town": "Cát Bà Island", "Ngu Lam peak, Cat Ba NP": "Cát Bà National Park", "Lan Ha Bay": "Lan Ha Bay", "Siem Reap": "Siem Reap", "Angkor Wat": "Angkor Wat", "Bayon (Angkor Thom)": "Bayon", "Ta Prohm": "Ta Prohm", "Banteay Srei": "Banteay Srei", "Hoi An Ancient Town": "Hội An", "Cham Islands": "Cù Lao Chàm", "Marble Mountains": "Marble Mountains (Vietnam)", "Hai Van Pass": "Hải Vân Pass", "Hue Imperial Citadel": "Imperial City, Huế", "Phong Nha (Son Trach)": "Phong Nha-Kẻ Bàng National Park", "Paradise Cave": "Paradise Cave (Vietnam)", "Hang En (swap option)": "Hang Én", "Tu Lan / Hang Tien area": "Tú Làn cave system", "Thanh Ha pottery village": "Thanh Hà pottery village", "My Khe beach, Da Nang": "Mỹ Khê Beach"};
     var map = L.map("map", { scrollWheelZoom: false });
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 18,
@@ -159,9 +161,10 @@
       var am = "https://maps.apple.com/?q=" + encodeURIComponent(p[0]) + "&ll=" + p[1] + "," + p[2];
       var html = "<b>" + p[0] + "</b><br>" + p[4] + "<br><a href='" + gm + "' target='_blank' rel='noopener'>Google Maps</a>" +
         " · <a href='" + am + "' target='_blank' rel='noopener'>Apple Maps</a>" +
+        (WIKI[p[0]] ? " · <a href='https://en.wikipedia.org/wiki/Special:Search?search=" + encodeURIComponent(WIKI[p[0]]) + "' target='_blank' rel='noopener'>Wikipedia</a>" : "") +
         (p[5] ? " · <a href='" + p[5] + "' target='_blank' rel='noopener'>Website</a>" : "");
       L.circleMarker([p[1], p[2]], {
-        radius: p[3] === "stay" ? 8 : 6.5, color: "#3b2a1a", weight: 1.2,
+        radius: p[3] === "stay" ? 9 : 7.5, color: "#2a1d12", weight: 1.8,
         fillColor: C[p[3]], fillOpacity: 0.95
       }).addTo(groups[p[3]]).bindPopup(html);
       bounds.push([p[1], p[2]]);
@@ -187,5 +190,6 @@
   })();
   </script>
   <script src="../theme.js" defer></script>
+  <script src="../glossary.js" defer></script>
 </body>
 </html>
