@@ -95,7 +95,7 @@ ul.links li { margin: 0.35rem 0; }
   box-shadow: 0 2px 14px rgba(80, 50, 20, 0.25);
   margin: 1rem 0;
 }
-#map .leaflet-tile-pane { filter: sepia(0.55) saturate(0.85) contrast(0.95); }
+#map .leaflet-tile-pane { filter: sepia(0.3) saturate(0.95) contrast(1.05); }
 .legend { display: flex; flex-wrap: wrap; gap: 0.8rem; font-size: 0.95rem; }
 .legend span::before {
   content: "";
@@ -211,3 +211,22 @@ html[data-theme="dark"] .votebar { border-color: rgba(176,138,62,0.4); }
 html[data-theme="dark"] .votebar input, html[data-theme="dark"] .votebar select { background: #0d0a06; }
 html[data-theme="dark"] .vote { border-top-color: rgba(176,138,62,0.3); }
 html[data-theme="dark"] .vote .score.pos { color: #7cc49a; }
+
+/* flight map */
+#fmap { height: 420px; border: 2px solid var(--ink-soft); margin: 0.6rem 0; }
+#fmap .leaflet-tile-pane { filter: sepia(0.3) saturate(0.9); }
+.fstatus { font-size: 1.05rem; padding: 0.5rem 0.8rem; border-left: 4px solid #1f6f9c; background: rgba(31,111,156,0.07); min-height: 1.4em; }
+.fkey { margin-right: 0.9rem; white-space: nowrap; }
+.fkey::before { content: ""; display: inline-block; width: 20px; border-top: 3px solid var(--c); vertical-align: 4px; margin-right: 0.35rem; }
+.fkey.dash::before { border-top-style: dashed; }
+.fplane { font-size: 20px; line-height: 22px; text-align: center; color: #1f6f9c; text-shadow: 0 0 3px #fff; }
+#flegs td:nth-child(3)::before { content: none; }
+@media (max-width: 640px) { #fmap { height: 55vh; min-height: 300px; } }
+html[data-theme="dark"] #fmap { border-color: #4a3a22; }
+html[data-theme="dark"] #fmap .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.75) contrast(0.9) sepia(0.3); }
+html[data-theme="dark"] .fstatus { background: rgba(31,111,156,0.15); }
+html[data-theme="dark"] .fplane { color: #7cc0e8; text-shadow: none; }
+
+/* glossary links */
+a.gloss { color: inherit; text-decoration: underline dotted var(--rust); text-underline-offset: 3px; }
+a.gloss:hover { color: var(--rust); }
