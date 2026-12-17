@@ -109,6 +109,21 @@
   </main>
 
   <footer>KF0FHA · HOBBY LOG · 73</footer>
+  <script>
+  (function () {
+    var PLACES = {"Ha Giang Loop": ["Ha Giang, Vietnam", "Hà Giang province"], "Ngu Lam Peak, Cat Ba": ["Ngu Lam Peak, Cat Ba National Park", "Cát Bà National Park"], "Hai Van Pass": ["Hai Van Pass, Vietnam", "Hải Vân Pass"], "Marble Mountains": ["Marble Mountains, Da Nang", "Marble Mountains (Vietnam)"], "Hang Mua, Ninh Binh": ["Hang Mua, Ninh Binh", "Tam Cốc-Bích Động"], "Paradise Cave": ["Paradise Cave, Phong Nha", "Paradise Cave (Vietnam)"], "Dark Cave": ["Dark Cave, Phong Nha", "Phong Nha-Kẻ Bàng National Park"], "Oxalis wild caves": ["Oxalis Adventure, Phong Nha", "Tú Làn cave system"], "Son Doong": ["Son Doong Cave", "Hang Sơn Đoòng"], "Lan Ha Bay DWS": ["Lan Ha Bay, Cat Ba", "Lan Ha Bay"], "Top-rope beach crags": ["Lan Ha Bay, Cat Ba", "Cát Bà Island"], "Cham Islands from Hoi An": ["Cham Islands, Quang Nam", "Cù Lao Chàm"], "An Bang beach lessons": ["An Bang Beach, Hoi An", "An Bang Beach"], "Ha My beach": ["Ha My Beach, Quang Nam", null], "My Khe beach": ["My Khe Beach, Da Nang", "Mỹ Khê Beach"], "Make a silver ring": ["silver jewelry workshop, Hoi An", null], "Wood carving": ["Kim Bong carpentry village, Hoi An", "Kim Bong carpentry village"], "Lanterns, pottery, tailors": ["Thanh Ha pottery village, Hoi An", "Thanh Hà pottery village"], "Bat Trang pottery": ["Bat Trang ceramic village, Hanoi", "Bát Tràng"], "Artisans Angkor": ["Artisans Angkor, Siem Reap", "Artisans Angkor"], "Highland weaving & markets": ["Lung Tam linen cooperative, Ha Giang", "Hmong people"], "Lotus tea workshop": ["Hien Minh Tea House, Hanoi", "Lotus tea"], "Ancient Shan Tuyet trees": ["Lung Vai, Ha Giang", "Shan Tuyết tea"], "Royal tea ceremony": ["Dong Khuyet Dai, Hue", "Imperial City, Huế"], "Reaching Out Teahouse": ["Reaching Out Teahouse, Hoi An", null], "Tan Cuong tea hills": ["Tan Cuong tea, Thai Nguyen", "Thái Nguyên tea"]};
+    document.querySelectorAll(".tile").forEach(function (t) {
+      var h = t.querySelector("h3"); if (!h) return;
+      var p = PLACES[h.textContent.trim()]; if (!p) return;
+      var q = encodeURIComponent(p[0]);
+      var html = "<a href='https://www.google.com/maps/search/?api=1&query=" + q + "' target='_blank' rel='noopener'>Google Maps</a> · " +
+                 "<a href='https://maps.apple.com/?q=" + q + "' target='_blank' rel='noopener'>Apple Maps</a>";
+      if (p[1]) html += " · <a href='https://en.wikipedia.org/wiki/Special:Search?search=" + encodeURIComponent(p[1]) + "' target='_blank' rel='noopener'>Wikipedia</a>";
+      var el = document.createElement("p"); el.className = "placelinks"; el.innerHTML = html;
+      var vb = t.querySelector(".votebar"); vb ? t.insertBefore(el, vb) : t.appendChild(el);
+    });
+  })();
+  </script>
   <script src="../votes.js" defer></script>
   <script src="../theme.js" defer></script>
   <script src="../glossary.js" defer></script>
