@@ -13,6 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Special+Elite&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="vietnam.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 </head>
 <body>
   <header class="radio">
@@ -45,6 +46,16 @@
         <b>The short version:</b> no airline flies nonstop from Florida to Vietnam. The best Orlando option is <b>Emirates with one stop in Dubai</b>: it leaves MCO in the evening and reaches Hanoi early afternoon two days later. Before booking, compare it with <b>Miami on Qatar (one stop in Doha)</b>. If MIA saves more than about $200 a person, the 3.5-hour drive (or a cheap hop) pays off.
         <br>For the main plan, book it as a <b>multi-city ticket</b>: Orlando → Hanoi, then Siem Reap → Orlando (see Route B below).
       </div>
+
+      <h2>Flight map (Route B)</h2>
+      <p class="fstatus" id="fstatus" role="status"></p>
+      <div id="fmap" aria-label="Map of the planned flights"></div>
+      <p class="small"><span class="fkey" style="--c:#1f6f9c">Out to Hanoi</span> <span class="fkey" style="--c:#b08a3e">Short hops</span> <span class="fkey dash" style="--c:#9c3d1f">Home from Siem Reap</span> · Tap a line for its stats.</p>
+      <div class="table-wrap">
+      <table class="log" id="flegs"></table>
+      </div>
+      <p id="ftotals"></p>
+      <p class="fineprint">These are <b>sample times</b> based on typical schedules (Emirates through Dubai, then Bangkok on the way home). They aren't real bookings. Once flights are booked, the times get swapped in and the map, layovers and live "time left" all update.</p>
 
       <h2>Long-haul options</h2>
       <div class="table-wrap">
@@ -114,6 +125,124 @@
   </main>
 
   <footer>KF0FHA · HOBBY LOG · 73</footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script>
+  (function () {
+    // SAMPLE schedule for Route B. Replace with the booked flights: times are LOCAL with their UTC offset.
+    var A = {
+      MCO: ["Orlando", 28.4312, -81.3081], DXB: ["Dubai", 25.2532, 55.3657], HAN: ["Hanoi", 21.2187, 105.8042],
+      VDH: ["Dong Hoi", 17.5150, 106.5900], DAD: ["Da Nang", 16.0439, 108.1993], SAI: ["Siem Reap", 13.3700, 104.2200],
+      BKK: ["Bangkok", 13.6900, 100.7501]
+    };
+    var LEGS = [
+      ["MCO", "DXB", "2027-03-10T20:50-05:00", "2027-03-11T19:30+04:00", "Long haul out"],
+      ["DXB", "HAN", "2027-03-12T03:10+04:00", "2027-03-12T12:20+07:00", "Long haul out"],
+      ["HAN", "VDH", "2027-03-19T14:00+07:00", "2027-03-19T15:15+07:00", "Short hop"],
+      ["DAD", "SAI", "2027-03-26T11:00+07:00", "2027-03-26T12:50+07:00", "Short hop"],
+      ["SAI", "BKK", "2027-03-27T21:40+07:00", "2027-03-27T22:50+07:00", "Home"],
+      ["BKK", "DXB", "2027-03-28T01:30+07:00", "2027-03-28T05:10+04:00", "Home"],
+      ["DXB", "MCO", "2027-03-28T08:30+04:00", "2027-03-28T16:45-04:00", "Home"]
+    ];
+    var COL = { "Long haul out": "#1f6f9c", "Short hop": "#b08a3e", "Home": "#9c3d1f" };
+    var R = Math.PI / 180;
+
+    function off(s) { var m = s.match(/([+-])(\d\d):(\d\d)$/); return (m[1] === "-" ? -1 : 1) * (+m[2] * 60 + +m[3]); }
+    function hm(min) { min = Math.round(min); var h = Math.floor(min / 60), m = min % 60; return (h ? h + "h " : "") + (m < 10 && h ? "0" : "") + m + "m"; }
+    function local(s) { // "Wed Mar 10, 8:50 pm" in the airport's own time
+      var d = new Date(new Date(s).getTime() + off(s) * 60000);
+      var day = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getUTCDay()], mon = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getUTCMonth()];
+      var h = d.getUTCHours(), mi = d.getUTCMinutes(), ap = h < 12 ? "am" : "pm"; h = h % 12 || 12;
+      return day + " " + mon + " " + d.getUTCDate() + ", " + h + ":" + (mi < 10 ? "0" : "") + mi + " " + ap;
+    }
+    function miles(a, b) {
+      var p1 = a[1] * R, p2 = b[1] * R, dl = (b[2] - a[2]) * R;
+      return 3958.8 * Math.acos(Math.min(1, Math.sin(p1) * Math.sin(p2) + Math.cos(p1) * Math.cos(p2) * Math.cos(dl)));
+    }
+    function arc(a, b, n) { // great-circle points
+      var p1 = a[1] * R, l1 = a[2] * R, p2 = b[1] * R, l2 = b[2] * R, pts = [];
+      var d = Math.acos(Math.min(1, Math.sin(p1) * Math.sin(p2) + Math.cos(p1) * Math.cos(p2) * Math.cos(l2 - l1)));
+      for (var i = 0; i <= n; i++) {
+        var f = i / n, A1 = Math.sin((1 - f) * d) / Math.sin(d), B1 = Math.sin(f * d) / Math.sin(d);
+        var x = A1 * Math.cos(p1) * Math.cos(l1) + B1 * Math.cos(p2) * Math.cos(l2);
+        var y = A1 * Math.cos(p1) * Math.sin(l1) + B1 * Math.cos(p2) * Math.sin(l2);
+        var z = A1 * Math.sin(p1) + B1 * Math.sin(p2);
+        pts.push([Math.atan2(z, Math.sqrt(x * x + y * y)) / R, Math.atan2(y, x) / R]);
+      }
+      return pts;
+    }
+
+    var legs = LEGS.map(function (L, i) {
+      var a = A[L[0]], b = A[L[1]], dep = new Date(L[2]), arr = new Date(L[3]);
+      return { i: i, from: L[0], to: L[1], a: a, b: b, depS: L[2], arrS: L[3], dep: dep, arr: arr, kind: L[4],
+        mins: (arr - dep) / 60000, mi: miles(a, b), pts: arc(a, b, 64) };
+    });
+
+    // Map
+    var map = L.map("fmap", { scrollWheelZoom: false, worldCopyJump: false });
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 10, attribution: "&copy; <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors"
+    }).addTo(map);
+    var b = [];
+    legs.forEach(function (g) {
+      var line = L.polyline(g.pts, { color: COL[g.kind], weight: 2.5, opacity: 0.9, dashArray: g.kind === "Home" ? "6 6" : null }).addTo(map);
+      line.bindPopup("<b>" + A[g.from][0] + " → " + A[g.to][0] + "</b><br>" + hm(g.mins) + " · " + Math.round(g.mi).toLocaleString() + " mi<br>Departs " + local(g.depS) + "<br>Arrives " + local(g.arrS) + " (local times)");
+      b = b.concat(g.pts);
+    });
+    Object.keys(A).forEach(function (k) {
+      L.circleMarker([A[k][1], A[k][2]], { radius: 5, color: "#3b2a1a", weight: 1.5, fillColor: "#f3c063", fillOpacity: 1 })
+        .addTo(map).bindTooltip(k + " · " + A[k][0], { direction: "top" });
+    });
+    map.fitBounds(b, { padding: [15, 15] });
+    map.on("click", function () { map.scrollWheelZoom.enable(); });
+    var plane = L.marker([0, 0], { icon: L.divIcon({ className: "fplane", html: "&#9992;", iconSize: [22, 22] }) });
+
+    // Stats table
+    var rows = "<tr><th>Flight</th><th>Departs (local)</th><th>Arrives (local)</th><th>Flight time · distance</th><th>Layover after</th></tr>";
+    legs.forEach(function (g, i) {
+      var next = legs[i + 1], lay = (next && next.from === g.to && (next.dep - g.arr) < 24 * 3600000) ? hm((next.dep - g.arr) / 60000) + " in " + A[g.to][0] : "—";
+      rows += "<tr><td>" + g.from + " → " + g.to + "</td><td>" + local(g.depS) + "</td><td>" + local(g.arrS) + "</td><td>" + hm(g.mins) + " · " + Math.round(g.mi).toLocaleString() + " mi</td><td>" + lay + "</td></tr>";
+    });
+    document.getElementById("flegs").innerHTML = rows;
+    function trip(a, z) { return hm((legs[z].arr - legs[a].dep) / 60000); }
+    function air(a, z) { var s = 0; for (var k = a; k <= z; k++) s += legs[k].mins; return hm(s); }
+    document.getElementById("ftotals").innerHTML =
+      "<b>Going out</b> (Orlando → Hanoi): " + trip(0, 1) + " door to door, " + air(0, 1) + " in the air. " +
+      "<b>Coming home</b> (Siem Reap → Orlando): " + trip(4, 6) + " door to door, " + air(4, 6) + " in the air.";
+
+    // Live status: countdown, progress in the air, or layover
+    function status() {
+      var now = new Date(), msg;
+      var first = legs[0], last = legs[legs.length - 1];
+      plane.remove();
+      if (now < first.dep) {
+        var d = (first.dep - now) / 60000;
+        msg = "Wheels up in <b>" + (d > 2880 ? Math.floor(d / 1440) + " days" : hm(d)) + "</b> (" + local(first.depS) + " Orlando time).";
+      } else if (now > last.arr) {
+        msg = "Trip complete. Welcome home!";
+      } else {
+        msg = "";
+        legs.forEach(function (g, i) {
+          if (now >= g.dep && now <= g.arr) {
+            var done = (now - g.dep) / (g.arr - g.dep), left = (g.arr - now) / 60000;
+            var p = g.pts[Math.round(done * (g.pts.length - 1))];
+            plane.setLatLng(p).addTo(map);
+            msg = "<b>In the air: " + A[g.from][0] + " → " + A[g.to][0] + "</b>, " + Math.round(done * 100) + "% done. <b>" + hm(left) + " left</b>, lands " + local(g.arrS) + " local time.";
+          }
+          var next = legs[i + 1];
+          if (!msg && next && now > g.arr && now < next.dep) {
+            var wait = (next.dep - now) / 60000;
+            msg = next.from === g.to && wait < 1440
+              ? "<b>Layover in " + A[g.to][0] + "</b>: next flight to " + A[next.to][0] + " in <b>" + hm(wait) + "</b>."
+              : "On the ground. Next flight: " + A[next.from][0] + " → " + A[next.to][0] + " in <b>" + (wait > 2880 ? Math.floor(wait / 1440) + " days" : hm(wait)) + "</b>.";
+          }
+        });
+      }
+      document.getElementById("fstatus").innerHTML = msg;
+    }
+    status(); setInterval(status, 60000);
+  })();
+  </script>
   <script src="../theme.js" defer></script>
+  <script src="../glossary.js" defer></script>
 </body>
 </html>
