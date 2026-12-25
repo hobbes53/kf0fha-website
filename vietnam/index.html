@@ -50,6 +50,7 @@
         <label style="--c:#9c3d1f"><input type="checkbox" data-cat="food" checked><span>Food / culture</span></label>
         <label style="--c:#6f8f2f"><input type="checkbox" data-cat="tea" checked><span>Tea</span></label>
         <label style="--c:#1aa3a3"><input type="checkbox" data-cat="surf" checked><span>Surf</span></label>
+        <label style="--c:#7a1f3d"><input type="checkbox" data-cat="war" checked><span>War history</span></label>
         <label style="--c:#777"><input type="checkbox" data-cat="air" checked><span>Airport</span></label>
         <label style="--c:#1f6f9c"><input type="checkbox" id="showRouteB" checked><span class="route-key b">Route B (main plan)</span></label>
         <label style="--c:#9c3d1f"><input type="checkbox" id="showRoute"><span class="route-key">Route A (alternative)</span></label>
@@ -85,9 +86,23 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
   <script>
   (function () {
-    var C = { stay:"#3b2a1a", hike:"#2f6b4f", cave:"#5b3f8c", water:"#1f6f9c", craft:"#b08a3e", food:"#9c3d1f", tea:"#6f8f2f", surf:"#1aa3a3", air:"#777777" };
+    var C = { stay:"#3b2a1a", hike:"#2f6b4f", cave:"#5b3f8c", water:"#1f6f9c", craft:"#b08a3e", food:"#9c3d1f", tea:"#6f8f2f", surf:"#1aa3a3", war:"#7a1f3d", air:"#777777" };
     // [name, lat, lng, category, note, optional link]
     var P = [
+      ["Hoa Lo Prison (Hanoi Hilton)", 21.0253, 105.8466, "war", "French colonial prison, later held US pilots. About $2, 8 am–5 pm daily."],
+      ["B-52 Victory Museum", 21.0356, 105.8261, "war", "Free. Bomber wreckage and missiles. Closed Mon, Fri and at lunch."],
+      ["B-52 Lake (Huu Tiep)", 21.0389, 105.8268, "war", "Part of a B-52 shot down Dec 27, 1972, still in the lake (pin approximate)."],
+      ["Vi Xuyen Martyrs' Cemetery", 22.6640, 104.9640, "war", "1979–89 border war cemetery, south of Ha Giang on the road in (pin approximate)."],
+      ["Hospital Cave, Cat Ba", 20.7900, 107.0180, "war", "3-story wartime hospital in a cave, near the national park (pin approximate)."],
+      ["Cannon Fort, Cat Ba", 20.7195, 107.0560, "war", "Old gun emplacements above town, sunset view (pin approximate)."],
+      ["Eight Ladies Cave", 17.5900, 106.1500, "war", "Road 20, Ho Chi Minh Trail. About 1 h from Phong Nha (pin approximate)."],
+      ["Vinh Moc Tunnels", 17.0710, 107.0900, "war", "Underground village. DMZ stop on Mar 22 (pin approximate)."],
+      ["Hien Luong Bridge (17th parallel)", 17.0010, 107.0500, "war", "Old North–South dividing line on the Ben Hai River (pin approximate)."],
+      ["Khe Sanh Combat Base", 16.6560, 106.7330, "war", "1968 siege site, optional DMZ stop (pin approximate)."],
+      ["Thien Mu Pagoda", 16.4532, 107.5447, "war", "Thich Quang Duc's car from the 1963 protest."],
+      ["Son My (My Lai) Memorial", 15.1780, 108.8700, "war", "1968 massacre memorial. Full-day trip from Hoi An (pin approximate)."],
+      ["War Museum Cambodia", 13.3875, 103.8311, "war", "Veteran guides. On the airport road, about $5."],
+      ["Cambodia Landmine Museum", 13.5400, 103.9480, "war", "Aki Ra's museum on the Banteay Srei road, about $7 (pin approximate)."],
       ["Hanoi Old Quarter", 21.0340, 105.8500, "stay", "Mar 12–13 and 16. Street food, Hoan Kiem Lake, Temple of Literature."],
       ["Temple of Literature", 21.0293, 105.8355, "food", "Vietnam's first university (1070). Go early morning."],
       ["Bat Trang pottery village", 20.9760, 105.9130, "craft", "Wheel-throwing and painting classes, kilns to shop."],
@@ -146,7 +161,7 @@
       [16.0439,108.1993],[13.3700,104.2200],[13.3610,103.8600]
     ];
     // Wikipedia links for landmarks (businesses and tour shops have no article)
-    var WIKI = {"Hanoi Old Quarter": "Old Quarter, Hanoi", "Temple of Literature": "Temple of Literature, Hanoi", "Bat Trang pottery village": "Bát Tràng", "Ha Giang city": "Hà Giang", "Dong Van": "Đồng Văn Karst Plateau", "Lung Cu flag tower": "Lũng Cú", "Ma Pi Leng Pass": "Mã Pí Lèng Pass", "Cat Ba town": "Cát Bà Island", "Ngu Lam peak, Cat Ba NP": "Cát Bà National Park", "Lan Ha Bay": "Lan Ha Bay", "Siem Reap": "Siem Reap", "Angkor Wat": "Angkor Wat", "Bayon (Angkor Thom)": "Bayon", "Ta Prohm": "Ta Prohm", "Banteay Srei": "Banteay Srei", "Hoi An Ancient Town": "Hội An", "Cham Islands": "Cù Lao Chàm", "Marble Mountains": "Marble Mountains (Vietnam)", "Hai Van Pass": "Hải Vân Pass", "Hue Imperial Citadel": "Imperial City, Huế", "Phong Nha (Son Trach)": "Phong Nha-Kẻ Bàng National Park", "Paradise Cave": "Paradise Cave (Vietnam)", "Hang En (swap option)": "Hang Én", "Tu Lan / Hang Tien area": "Tú Làn cave system", "Thanh Ha pottery village": "Thanh Hà pottery village", "My Khe beach, Da Nang": "Mỹ Khê Beach"};
+    var WIKI = {"Hanoi Old Quarter": "Old Quarter, Hanoi", "Temple of Literature": "Temple of Literature, Hanoi", "Bat Trang pottery village": "Bát Tràng", "Ha Giang city": "Hà Giang", "Dong Van": "Đồng Văn Karst Plateau", "Lung Cu flag tower": "Lũng Cú", "Ma Pi Leng Pass": "Mã Pí Lèng Pass", "Cat Ba town": "Cát Bà Island", "Ngu Lam peak, Cat Ba NP": "Cát Bà National Park", "Lan Ha Bay": "Lan Ha Bay", "Siem Reap": "Siem Reap", "Angkor Wat": "Angkor Wat", "Bayon (Angkor Thom)": "Bayon", "Ta Prohm": "Ta Prohm", "Banteay Srei": "Banteay Srei", "Hoi An Ancient Town": "Hội An", "Cham Islands": "Cù Lao Chàm", "Marble Mountains": "Marble Mountains (Vietnam)", "Hai Van Pass": "Hải Vân Pass", "Hue Imperial Citadel": "Imperial City, Huế", "Phong Nha (Son Trach)": "Phong Nha-Kẻ Bàng National Park", "Paradise Cave": "Paradise Cave (Vietnam)", "Hang En (swap option)": "Hang Én", "Tu Lan / Hang Tien area": "Tú Làn cave system", "Thanh Ha pottery village": "Thanh Hà pottery village", "My Khe beach, Da Nang": "Mỹ Khê Beach", "Hoa Lo Prison (Hanoi Hilton)": "Hỏa Lò Prison", "B-52 Victory Museum": "B-52 Victory Museum, Hanoi", "B-52 Lake (Huu Tiep)": "Hữu Tiệp Lake", "Vinh Moc Tunnels": "Vịnh Mốc tunnels", "Hien Luong Bridge (17th parallel)": "Hiền Lương Bridge", "Khe Sanh Combat Base": "Khe Sanh Combat Base", "Thien Mu Pagoda": "Thiên Mụ Pagoda", "Son My (My Lai) Memorial": "Mỹ Lai massacre", "War Museum Cambodia": "War Museum Cambodia", "Cambodia Landmine Museum": "Cambodian Landmine Museum", "Eight Ladies Cave": "Ho Chi Minh trail"};
     var map = L.map("map", { scrollWheelZoom: false });
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 18,
